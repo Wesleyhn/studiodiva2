@@ -112,6 +112,27 @@
     @apply mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-24;
   }
 
+  /* Logo enviado em Aparência → Personalizar: altura fixa, largura proporcional */
+  .sd-site-header .custom-logo-link {
+    @apply flex items-center;
+  }
+  .sd-site-header .custom-logo {
+    @apply h-10 w-auto max-w-45 object-contain xl:h-12;
+  }
+
+  /* Cabeçalho fixo; desce abaixo da barra de administração do WordPress quando logado */
+  .sd-site-header {
+    top: 0;
+  }
+  .admin-bar .sd-site-header {
+    @variant min-[601px] {
+      top: 46px;
+    }
+    @variant min-[783px] {
+      top: 32px;
+    }
+  }
+
   /* Seções: espaçamento vertical padrão */
   .section {
     @apply py-16 lg:py-20;
