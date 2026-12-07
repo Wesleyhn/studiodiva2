@@ -1,0 +1,705 @@
+@import 'tailwindcss';
+
+/* Arquivos PHP do tema que também usam classes Tailwind */
+@source "../**/*.php";
+
+/* Pastas que não precisam ser escaneadas */
+@source not "../dist";
+
+/*
+ * Tokens do Design System (Figma: Studio Diva — Design System / Foundations)
+ * Espaçamento: a escala padrão do Tailwind já bate com o Figma
+ *   2xs=1 (4px) · xs=2 (8) · sm=3 (12) · md=4 (16) · lg=6 (24)
+ *   xl=8 (32) · 2xl=12 (48) · 3xl=16 (64) · 4xl=24 (96)
+ */
+@theme {
+  /* Marca */
+  --color-brand-primary: #1a1412;
+  --color-brand-primary-hover: #3a2e29;
+  --color-brand-accent: #c9a46a;
+  --color-brand-accent-hover: #a8844a;
+  --color-brand-accent-soft: #e9d9b8;
+  --color-brand-copper: #b5653a;
+
+  /* Fundos */
+  --color-page: #faf6f1;
+  --color-surface: #ffffff;
+  --color-subtle: #f4eae3;
+  --color-inverse: #1a1412;
+
+  /* Texto */
+  --color-text-primary: #1a1412;
+  --color-text-secondary: #6b5a52;
+  --color-text-muted: #a8998f;
+  --color-text-accent: #a8844a;
+  --color-text-inverse: #faf6f1;
+
+  /* Bordas e feedback */
+  --color-border-default: #e8d5c8;
+  --color-border-strong: #6b5a52;
+  --color-feedback-success: #4f7a5a;
+  --color-feedback-error: #a33a3a;
+
+  /* Fontes */
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+
+  /* Raios (sm e full já são iguais ao padrão do Tailwind) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Estilos de texto — usar junto com font-display (Cormorant) ou font-sans (Jost) */
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 80px;
+  --text-display-xl--letter-spacing: -0.01em;
+  --text-display-xl--font-weight: 300;
+
+  --text-display-l: 56px;
+  --text-display-l--line-height: 64px;
+  --text-display-l--letter-spacing: -0.005em;
+  --text-display-l--font-weight: 400;
+
+  --text-h1: 40px;
+  --text-h1--line-height: 48px;
+  --text-h1--font-weight: 500;
+
+  --text-h2: 32px;
+  --text-h2--line-height: 40px;
+  --text-h2--font-weight: 500;
+
+  --text-h3: 24px;
+  --text-h3--line-height: 32px;
+  --text-h3--font-weight: 600;
+
+  --text-accent: 28px;
+  --text-accent--line-height: 36px;
+
+  --text-body-l: 18px;
+  --text-body-l--line-height: 28px;
+
+  --text-body-m: 16px;
+  --text-body-m--line-height: 24px;
+
+  --text-body-s: 14px;
+  --text-body-s--line-height: 20px;
+
+  --text-label-m: 14px;
+  --text-label-m--line-height: 20px;
+  --text-label-m--letter-spacing: 0.08em;
+  --text-label-m--font-weight: 500;
+
+  --text-label-s: 12px;
+  --text-label-s--line-height: 16px;
+  --text-label-s--letter-spacing: 0.1em;
+  --text-label-s--font-weight: 500;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-body-m text-text-primary antialiased;
+  }
+}
+
+/*
+ * Componentes compartilhados entre PHP, React e WooCommerce.
+ * Use as mesmas classes nos templates PHP e nas ilhas React.
+ * Medidas conferidas com as telas exportadas (design/01 — Home.png).
+ */
+@layer components {
+  /* Container padrão: 1440px com margem de 96px no desktop */
+  .container-site {
+    @apply mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-24;
+  }
+
+  /* Seções: espaçamento vertical padrão */
+  .section {
+    @apply py-16 lg:py-20;
+  }
+
+  /* Eyebrow: linha dourada + rótulo em caixa alta */
+  .eyebrow {
+    @apply flex items-center gap-2 text-label-m uppercase text-text-secondary;
+
+    &::before {
+      content: '';
+      @apply h-px w-6 bg-brand-accent;
+    }
+  }
+
+  /* Espaço reservado para fotos ainda não enviadas */
+  .placeholder {
+    @apply flex items-center justify-center bg-brand-accent-soft p-4 text-center text-label-s uppercase text-text-secondary;
+  }
+
+  /* Button — Size M (44px) por padrão; .btn-lg = Size L (52px) */
+  .btn,
+  .woocommerce .button,
+  .woocommerce button.button,
+  .woocommerce a.button {
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-sm px-6
+      text-label-m uppercase transition-colors
+      disabled:cursor-not-allowed disabled:opacity-40
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent;
+  }
+  .btn-lg {
+    @apply h-13 px-8;
+  }
+
+  .btn-primary,
+  .woocommerce .button,
+  .woocommerce button.button,
+  .woocommerce a.button {
+    @apply bg-brand-primary text-text-inverse hover:bg-brand-primary-hover;
+  }
+  .btn-accent {
+    @apply bg-brand-accent text-brand-primary hover:bg-brand-accent-hover;
+  }
+  .btn-outline {
+    @apply border border-border-strong bg-transparent text-text-primary hover:bg-brand-primary hover:text-text-inverse;
+  }
+  /* Outline sobre fundo escuro */
+  .btn-outline-inverse {
+    @apply border border-text-inverse/40 bg-transparent text-text-inverse hover:bg-text-inverse hover:text-brand-primary;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-text-primary underline-offset-4 hover:underline;
+  }
+
+  /* Badge — Default / Accent / Inverse */
+  .badge {
+    @apply inline-flex h-6 items-center rounded-full px-2 text-label-s uppercase;
+  }
+  .badge-default {
+    @apply bg-subtle text-text-secondary;
+  }
+  .badge-accent {
+    @apply bg-brand-accent-soft text-text-primary;
+  }
+  .badge-inverse {
+    @apply bg-inverse text-text-inverse;
+  }
+
+  /* Input — label + campo + mensagem de erro */
+  .field-label {
+    @apply mb-2 block text-label-s uppercase text-text-secondary;
+  }
+  .input {
+    @apply h-12 w-full rounded-sm border border-border-default bg-surface px-4 text-body-m
+      placeholder:text-text-muted
+      focus:border-brand-accent focus:outline-none
+      aria-invalid:border-feedback-error;
+  }
+  .field-error {
+    @apply mt-2 text-body-s text-feedback-error;
+  }
+
+  /*
+   * Conteúdo vindo do editor (the_content). O Tailwind zera os estilos
+   * padrão do navegador, então títulos, listas e links são definidos aqui.
+   */
+  .sd-content,
+  .woocommerce-Tabs-panel {
+    @apply text-body-l text-text-secondary;
+
+    & > * + * {
+      @apply mt-6;
+    }
+    & h2 {
+      @apply mt-12 font-display text-h2 text-text-primary;
+    }
+    & h3 {
+      @apply mt-8 font-display text-h3 text-text-primary;
+    }
+    & a {
+      @apply text-text-accent underline underline-offset-4;
+    }
+    & ul {
+      @apply list-disc pl-6;
+    }
+    & ol {
+      @apply list-decimal pl-6;
+    }
+    & strong {
+      @apply text-text-primary;
+    }
+  }
+}
+
+/* Texto só para leitores de tela (usado pelo WordPress e WooCommerce) */
+.screen-reader-text {
+  @apply sr-only;
+}
+
+@layer components {
+  /* Checkbox e radio quadrados (filtros da loja) */
+  .check {
+    @apply size-4 shrink-0 cursor-pointer appearance-none rounded-[2px] border border-border-strong bg-surface
+      checked:border-brand-primary checked:bg-brand-primary
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent;
+  }
+
+  /* Select (ordenação da loja) */
+  .select,
+  .woocommerce-ordering select {
+    @apply h-11 cursor-pointer appearance-none rounded-sm border border-border-default bg-surface bg-no-repeat pr-10 pl-4 text-body-s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a1412'/%3E%3C/svg%3E");
+    background-position: right 16px center;
+  }
+
+  /* Paginação */
+  .sd-page-link {
+    & .page-numbers {
+      @apply inline-flex h-11 min-w-11 items-center justify-center rounded-sm px-3 text-label-m uppercase hover:bg-subtle;
+    }
+    & .page-numbers.current {
+      @apply bg-brand-primary text-text-inverse hover:bg-brand-primary;
+    }
+    & .page-numbers.dots {
+      @apply hover:bg-transparent;
+    }
+  }
+
+  /* Link "Ver carrinho" que o WooCommerce insere após adicionar via AJAX */
+  .added_to_cart {
+    @apply mt-2 block text-center text-label-s text-text-accent uppercase underline underline-offset-4;
+  }
+
+  /* Avisos do WooCommerce (produto adicionado, erros) */
+  .woocommerce-notices-wrapper:not(:empty) {
+    @apply pt-6;
+  }
+  .woocommerce-message,
+  .woocommerce-info,
+  .woocommerce-error {
+    @apply flex flex-wrap items-center justify-between gap-4 rounded-md border border-border-default bg-surface p-4 text-body-m;
+
+    & .button {
+      @apply order-last;
+    }
+  }
+  .woocommerce-error {
+    @apply border-feedback-error text-feedback-error;
+  }
+  .woocommerce-message {
+    @apply border-feedback-success;
+  }
+
+  /* ---------- Página de produto ---------- */
+
+  /* Galeria (WooCommerce + FlexSlider) */
+  .sd-gallery {
+    & .woocommerce-product-gallery {
+      @apply relative;
+    }
+    & .woocommerce-product-gallery__wrapper {
+      @apply m-0;
+    }
+    & .woocommerce-product-gallery__image img {
+      @apply aspect-square w-full rounded-md bg-subtle object-contain;
+    }
+    & .flex-viewport {
+      @apply overflow-hidden rounded-md;
+    }
+    & .flex-control-thumbs {
+      @apply mt-3 grid grid-cols-4 gap-3;
+
+      & img {
+        @apply aspect-square w-full cursor-pointer rounded-md border border-transparent bg-subtle object-cover opacity-70 transition hover:opacity-100;
+      }
+      & img.flex-active {
+        @apply border-border-strong opacity-100;
+      }
+    }
+    & .woocommerce-product-gallery__trigger {
+      @apply absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-surface/90 text-[0] shadow-sm;
+
+      &::before {
+        content: '⤢';
+        @apply text-body-l text-text-primary;
+      }
+    }
+  }
+
+  /* Preço (com promoção: preço antigo riscado) */
+  .summary .price {
+    & del {
+      @apply mr-2 text-h3 text-text-muted;
+    }
+    & ins {
+      @apply no-underline;
+    }
+  }
+
+  /* Formulário de compra: quantidade + botão */
+  .sd-add-to-cart {
+    & form.cart:not(.variations_form),
+    & .woocommerce-variation-add-to-cart {
+      @apply flex gap-3;
+    }
+    & .single_add_to_cart_button {
+      @apply h-13 flex-1;
+    }
+    & .variations {
+      @apply mb-6 w-full text-body-s;
+
+      & th {
+        @apply pr-4 text-left text-label-s uppercase;
+      }
+      & td {
+        @apply py-2;
+      }
+      & select {
+        @apply h-11 w-full rounded-sm border border-border-default bg-surface px-4 text-body-s;
+      }
+    }
+    & .reset_variations {
+      @apply text-body-s text-text-accent underline;
+    }
+    & .stock {
+      @apply mb-3 text-body-s text-text-secondary;
+    }
+  }
+
+  .quantity {
+    @apply inline-flex h-13 items-center rounded-sm border border-border-strong;
+
+    & .qty {
+      @apply h-full w-10 appearance-none bg-transparent text-center text-body-m outline-none;
+      -moz-appearance: textfield;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        @apply appearance-none;
+      }
+    }
+  }
+  .sd-qty-btn {
+    @apply flex h-full w-9 cursor-pointer items-center justify-center text-body-l hover:text-text-accent;
+  }
+
+  /* Abas: Descrição, Modo de uso, Composição, Avaliações */
+  .woocommerce-tabs {
+    & ul.tabs {
+      @apply flex gap-8 overflow-x-auto border-b border-border-default;
+
+      & li a {
+        @apply -mb-px block border-b border-transparent pb-4 text-label-m whitespace-nowrap text-text-muted uppercase hover:text-text-primary;
+      }
+      & li.active a {
+        @apply border-text-primary text-text-primary;
+      }
+    }
+    & .woocommerce-Tabs-panel {
+      @apply max-w-[840px] pt-6;
+    }
+  }
+
+  /* Avaliações */
+  #reviews {
+    & .woocommerce-Reviews-title {
+      @apply font-display text-h3;
+    }
+    & .commentlist {
+      @apply mt-6 grid gap-6;
+    }
+    & .comment-form {
+      @apply mt-6 grid gap-4;
+
+      & label {
+        @apply mb-2 block text-label-s text-text-secondary uppercase;
+      }
+      & textarea,
+      & input[type='text'],
+      & input[type='email'] {
+        @apply w-full rounded-sm border border-border-default bg-surface px-4 py-3 text-body-m focus:border-brand-accent focus:outline-none;
+      }
+    }
+    & .star-rating,
+    & p.stars a {
+      @apply text-brand-accent;
+    }
+  }
+}
+
+/* Filtros sempre abertos no desktop, sem esperar o JavaScript (navegadores com ::details-content) */
+/* ---------- Sacola e checkout ---------- */
+@layer components {
+  .sd-card {
+    @apply rounded-md border border-border-default bg-surface p-6 md:p-8;
+  }
+  .sd-card-title {
+    @apply mb-6 font-display text-h3 font-medium;
+  }
+
+  /* Radio redondo (entrega, pagamento) */
+  .check.rounded-full {
+    @apply rounded-full checked:shadow-[inset_0_0_0_3px_var(--color-surface)];
+  }
+
+  /* Opção selecionável em card (entrega e pagamento no checkout) */
+  .sd-choice {
+    @apply flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1 rounded-sm border border-border-default bg-surface px-4 py-4 transition-colors hover:border-border-strong;
+
+    &:has(input:checked) {
+      @apply border-border-strong bg-subtle;
+
+      & .check {
+        @apply shadow-[inset_0_0_0_3px_var(--color-subtle)];
+      }
+    }
+    &:has(input[type='hidden']) {
+      @apply cursor-default border-border-strong bg-subtle;
+    }
+  }
+
+  /* Tabela da sacola: vira lista no celular */
+  .sd-cart-table {
+    @apply border-collapse;
+
+    @variant max-md {
+      & tbody,
+      & tr,
+      & td {
+        @apply block;
+      }
+      & tr.cart_item {
+        @apply grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 py-6;
+      }
+      & .cart_item > .product-name {
+        @apply col-span-2;
+      }
+    }
+
+    & .quantity {
+      @apply h-12;
+    }
+  }
+
+  .woocommerce-remove-coupon {
+    @apply ml-1 text-body-s text-text-muted underline underline-offset-2 hover:text-text-primary;
+  }
+
+  /* Grade de campos (checkout, endereços, dados da conta) */
+  .sd-fields,
+  .woocommerce-address-fields__field-wrapper,
+  .woocommerce-EditAccountForm {
+    @apply grid gap-x-4 gap-y-5 md:grid-cols-2;
+
+    & > * {
+      @apply m-0 md:col-span-2;
+    }
+    & > .form-row-first,
+    & > .form-row-last {
+      @apply md:col-span-1;
+    }
+    & > .clear {
+      @apply hidden;
+    }
+  }
+
+  /* Campos de formulário do WooCommerce (woocommerce_form_field e formulários de conta) */
+  :is(.sd-fields, .sd-form) {
+    & .form-row label:not(:has(input)),
+    & .woocommerce-form-row label:not(:has(input)) {
+      @apply mb-2 block text-body-s;
+    }
+    & .required {
+      @apply hidden;
+    }
+    & .optional {
+      @apply text-text-muted;
+    }
+    & .input-text,
+    & select,
+    & textarea {
+      @apply h-12 w-full rounded-sm border border-border-default bg-surface px-4 text-body-m
+        placeholder:text-text-muted focus:border-brand-accent focus:outline-none;
+    }
+    & textarea,
+    & textarea.input-text {
+      @apply h-auto min-h-24 py-3;
+    }
+    & select {
+      @apply cursor-pointer appearance-none bg-no-repeat pr-10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a1412'/%3E%3C/svg%3E");
+      background-position: right 16px center;
+    }
+    & .woocommerce-invalid .input-text,
+    & .woocommerce-invalid select {
+      @apply border-feedback-error;
+    }
+    & .checkout-inline-error-message {
+      @apply mt-2 text-body-s text-feedback-error;
+    }
+    & .password-input {
+      @apply relative block;
+    }
+    & .show-password-input {
+      @apply absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-label-s uppercase text-text-muted;
+
+      &::after {
+        content: 'Mostrar';
+      }
+      &.display-password::after {
+        content: 'Ocultar';
+      }
+    }
+    & em {
+      @apply mt-2 block text-body-s text-text-muted not-italic;
+    }
+  }
+
+  /* ---------- Minha conta ---------- */
+  .woocommerce-MyAccount-content {
+    /* Telas sem template próprio (endereços, dados, ver pedido, senha) viram cards */
+    & > p:first-child,
+    & > .woocommerce-Addresses,
+    & > .woocommerce-Address,
+    & > form,
+    & > .woocommerce-order-details,
+    & > .woocommerce-customer-details,
+    & > .woocommerce-notices-wrapper + p {
+      @apply rounded-md border border-border-default bg-surface p-6 md:p-8;
+    }
+    & > p {
+      @apply text-body-m text-text-secondary;
+    }
+    & mark {
+      @apply bg-transparent font-medium text-text-primary;
+    }
+    & h2,
+    & h3,
+    & legend {
+      @apply mb-4 font-display text-h3 font-medium;
+    }
+    & fieldset {
+      @apply mt-4 grid gap-5 border-t border-border-default pt-6 md:col-span-2;
+    }
+    & .woocommerce-Button,
+    & button[type='submit'] {
+      @apply mt-2 justify-self-start;
+    }
+    & .woocommerce-Addresses {
+      @apply grid gap-8 md:grid-cols-2;
+
+      & > p:first-child {
+        @apply md:col-span-2;
+      }
+    }
+    & .woocommerce-Address-title {
+      @apply flex items-baseline justify-between gap-4;
+
+      & h2 {
+        @apply mb-2;
+      }
+      & a {
+        @apply text-label-s uppercase underline underline-offset-4;
+      }
+    }
+    & address {
+      @apply text-body-m leading-7 text-text-secondary not-italic;
+    }
+    & table.shop_table {
+      @apply w-full text-left text-body-m;
+
+      & th,
+      & td {
+        @apply border-b border-border-default py-3 pr-4 align-top;
+      }
+      & thead th {
+        @apply text-label-s font-medium uppercase text-text-secondary;
+      }
+      & tfoot th {
+        @apply font-normal text-text-secondary;
+      }
+      & td:last-child,
+      & th:last-child {
+        @apply pr-0 text-right;
+      }
+      & .wc-item-meta {
+        @apply mt-1 text-body-s text-text-secondary;
+      }
+    }
+    & .woocommerce-customer-details {
+      @apply grid gap-8 md:grid-cols-2;
+    }
+  }
+
+  /* Tabela de pedidos vira lista no celular */
+  .sd-orders-table {
+    @variant max-md {
+      & tbody,
+      & tr,
+      & td,
+      & th {
+        @apply block;
+      }
+      & tr {
+        @apply py-4;
+      }
+    }
+  }
+
+  /* Avisos e cupom acima da sacola / do checkout */
+  :is(.woocommerce-cart, .woocommerce-checkout) .woocommerce-notices-wrapper:not(:empty) {
+    @apply mb-6 pt-0;
+  }
+  .woocommerce-form-coupon-toggle {
+    @apply mb-6;
+
+    & .showcoupon {
+      @apply underline underline-offset-2;
+    }
+  }
+  .checkout_coupon {
+    @apply mb-6 rounded-md border border-border-default bg-surface p-6;
+
+    & > p:first-child {
+      @apply mb-3 text-body-s text-text-secondary;
+    }
+    & .form-row {
+      @apply inline-block align-top;
+    }
+    & .form-row-first {
+      @apply w-full max-w-[320px];
+    }
+    & .form-row-last {
+      @apply mt-3 sm:mt-0 sm:ml-3;
+    }
+    & .input-text {
+      @apply h-11 w-full rounded-sm border border-border-default bg-surface px-4 text-body-m placeholder:text-text-muted focus:border-brand-accent focus:outline-none;
+    }
+  }
+
+  /* Opção em pílula (dias e período no agendamento) */
+  .sd-pill {
+    @apply inline-flex h-10 cursor-pointer items-center rounded-full border border-border-default bg-surface px-4 text-body-s transition-colors hover:border-border-strong;
+
+    &:has(input:checked) {
+      @apply border-brand-primary bg-brand-primary text-text-inverse;
+    }
+    &:has(input:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-brand-accent;
+    }
+  }
+
+  /* Erros do checkout em lista */
+  ul.woocommerce-error {
+    @apply block;
+
+    & li + li {
+      @apply mt-2;
+    }
+  }
+  .woocommerce-NoticeGroup-checkout {
+    @apply mb-6 lg:col-span-2;
+  }
+}
+
+@media (min-width: 1024px) {
+  details[data-open-desktop]::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+}
