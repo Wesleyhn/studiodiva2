@@ -1,0 +1,42 @@
+{
+  "_compiler-runtime-3HddnAhd.js": {
+    "file": "assets/compiler-runtime-3HddnAhd.js",
+    "name": "compiler-runtime",
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/islands/MobileMenu.tsx": {
+    "file": "assets/MobileMenu-BO6FUbpS.js",
+    "name": "MobileMenu",
+    "src": "src/islands/MobileMenu.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_compiler-runtime-3HddnAhd.js",
+      "src/main.tsx"
+    ]
+  },
+  "src/islands/ServiceFilter.tsx": {
+    "file": "assets/ServiceFilter-BMwvvOB6.js",
+    "name": "ServiceFilter",
+    "src": "src/islands/ServiceFilter.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_compiler-runtime-3HddnAhd.js",
+      "src/main.tsx"
+    ]
+  },
+  "src/main.tsx": {
+    "file": "assets/main-CnjvKR9o.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/islands/MobileMenu.tsx",
+      "src/islands/ServiceFilter.tsx"
+    ],
+    "css": [
+      "assets/main-CZYEbISY.css"
+    ]
+  }
+}
