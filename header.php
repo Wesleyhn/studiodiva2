@@ -21,11 +21,7 @@ $sd_cart_url    = function_exists('wc_get_cart_url') ? wc_get_cart_url() : '';
 <header class="sd-site-header sticky z-40 border-b border-border-default bg-page/95 backdrop-blur">
   <div class="container-site flex h-16 items-center justify-between gap-6 xl:h-20">
     <a href="<?php echo esc_url(home_url('/')); ?>" class="shrink-0 font-display text-[26px] leading-none lg:text-[32px]" rel="home">
-      <?php if (has_custom_logo()) : ?>
-        <?php the_custom_logo(); ?>
-      <?php else : ?>
-        <?php bloginfo('name'); ?>
-      <?php endif; ?>
+      <?php bloginfo('name'); ?>
     </a>
 
     <nav class="hidden xl:block" aria-label="Menu principal">
