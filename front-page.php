@@ -109,7 +109,7 @@ $produtos = function_exists('wc_get_products')
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <?php get_template_part('template-parts/section-header', null, [
           'eyebrow' => 'Resultados reais',
-          'title'   => 'Antes e depois das nossas clientes',
+          'title'   => 'Resultados de clientes que passaram pelo salão',
       ]); ?>
       <a href="<?php echo esc_url(sd_instagram_url()); ?>" class="btn btn-outline shrink-0 self-start md:self-auto" target="_blank" rel="noopener">Ver mais no Instagram</a>
     </div>
