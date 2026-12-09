@@ -15,10 +15,9 @@ $args = wp_parse_args($args ?? [], [
 ]);
 ?>
 <article class="flex flex-col overflow-hidden rounded-md border border-border-default bg-surface" data-service-category="<?php echo esc_attr($args['category_key']); ?>">
+  <?php // Sem foto no painel, o card fica só com o texto ?>
   <?php if ($args['image_id']) : ?>
     <?php echo wp_get_attachment_image($args['image_id'], 'large', false, ['class' => 'aspect-[400/240] w-full object-cover']); ?>
-  <?php else : ?>
-    <?php sd_placeholder('Foto: ' . $args['title'], 'aspect-[400/240] w-full'); ?>
   <?php endif; ?>
 
   <div class="flex flex-1 flex-col p-6">

@@ -2,68 +2,89 @@
 /**
  * Conteúdo fixo do site (serviços, FAQ).
  * Fonte única usada pela Home e pela página Serviços.
- * TODO: tornar editável pelo painel (ACF ou post type) quando o conteúdo estabilizar.
  */
 
 /** Valor do sinal de reserva para serviços de luzes. */
 const SD_DEPOSIT = 125;
 
-/** Categorias de serviço: chave => rótulo. */
+/** Categorias de serviço: chave => rótulo (na ordem da tabela de preços). */
 function sd_service_categories(): array {
     return [
         'luzes'       => 'Luzes',
         'coloracao'   => 'Coloração',
         'tratamentos' => 'Tratamentos',
-        'progressiva' => 'Progressiva',
+        'pacotes'     => 'Pacotes',
+        'alisamentos' => 'Alisamentos',
+        'basicos'     => 'Corte e escova',
     ];
 }
 
 /**
- * Serviços iniciais. Desde que os serviços passaram a ser editados no painel
- * (Serviços, em inc/content-types.php), esta lista só é usada para criar os
- * itens na primeira vez e como reserva se nenhum serviço estiver publicado.
+ * Tabela de preços do salão. Os serviços são editados no painel (Serviços, em
+ * inc/content-types.php); esta lista cria e atualiza os itens pelo
+ * sd_sync_services() e serve de reserva se nenhum serviço estiver publicado.
+ *
+ * 'aliases': títulos antigos do mesmo serviço, para renomear em vez de duplicar.
  */
 function sd_default_services(): array {
+    $from = fn(int $value) => 'A partir de R$' . "\u{00A0}" . $value; // espaço que não quebra entre R$ e o valor
+
     return [
-        [
-            'category'    => 'luzes',
-            'title'       => 'Moreno iluminado',
-            'description' => 'Mechas suaves que iluminam o castanho natural, com tonalização e brilho.',
-            'price'       => 'A partir de R$ 350',
-            'home'        => true,
-        ],
-        [
-            'category'    => 'luzes',
-            'title'       => 'Mechas',
-            'description' => 'Mechas finas ou marcadas, do loiro mel ao platinado, com matização.',
-            'price'       => 'A partir de R$ 420',
-        ],
-        [
-            'category'    => 'luzes',
-            'title'       => 'Loiro global',
-            'description' => 'Clareamento completo com proteção de fibra e matização do tom desejado.',
-            'price'       => 'A partir de R$ 480',
-            'home'        => true,
-        ],
-        [
-            'category'    => 'coloracao',
-            'title'       => 'Ruivos',
-            'description' => 'Do acobreado ao vermelho intenso, com fixação de pigmento e brilho.',
-            'price'       => 'Sob avaliação',
-            'home'        => true,
-        ],
-        [
-            'category'    => 'coloracao',
-            'title'       => 'Coloração',
-            'description' => 'Cobertura de brancos e mudança de tom com coloração profissional.',
-            'price'       => 'Sob avaliação',
-        ],
-        [
-            'category'    => 'tratamentos',
-            'title'       => 'Hidratação TRUSS',
-            'description' => 'Tratamento TRUSS para devolver maciez e brilho após a química.',
-            'price'       => 'Sob avaliação',
-        ],
+        // Luzes
+        ['category' => 'luzes', 'title' => 'Morena iluminada', 'aliases' => ['Moreno iluminado'], 'price' => $from(350), 'home' => true,
+         'description' => 'Mechas suaves que iluminam o castanho natural, com tonalização e brilho.'],
+        ['category' => 'luzes', 'title' => 'Luzes', 'aliases' => ['Mechas'], 'price' => $from(380),
+         'description' => 'Mechas finas ou marcadas, do loiro mel ao platinado, com matização.'],
+        ['category' => 'luzes', 'title' => 'Loiro de tinta', 'aliases' => ['Loiro global'], 'price' => $from(560), 'home' => true,
+         'description' => 'Clareamento completo com proteção de fibra e matização do tom desejado.'],
+
+        // Coloração
+        ['category' => 'coloracao', 'title' => 'Ruivos', 'price' => $from(560), 'home' => true,
+         'description' => 'Do acobreado ao vermelho intenso, com fixação de pigmento e brilho.'],
+        ['category' => 'coloracao', 'title' => 'Coloração', 'price' => $from(180),
+         'description' => 'Cobertura de brancos e mudança de tom com coloração profissional.'],
+        ['category' => 'coloracao', 'title' => 'Coloração raiz', 'price' => $from(140),
+         'description' => 'Retoque da raiz para cobrir os brancos e manter a cor uniforme.'],
+        ['category' => 'coloracao', 'title' => 'Tonalização', 'price' => $from(130),
+         'description' => 'Ajusta o tom e devolve o brilho, sem clarear os fios.'],
+
+        // Tratamentos
+        ['category' => 'tratamentos', 'title' => 'Hidratação', 'aliases' => ['Hidratação TRUSS'], 'price' => $from(95),
+         'description' => 'Repõe a água dos fios e devolve maciez e brilho, com produtos TRUSS.'],
+        ['category' => 'tratamentos', 'title' => 'Nutrição', 'price' => $from(110),
+         'description' => 'Repõe os lipídios do fio para controlar o frizz e as pontas secas.'],
+        ['category' => 'tratamentos', 'title' => 'Reconstrução', 'price' => $from(110),
+         'description' => 'Repõe a massa do fio em cabelos fragilizados pela química.'],
+        ['category' => 'tratamentos', 'title' => 'Cauterização', 'price' => $from(110),
+         'description' => 'Sela a cutícula com calor para reduzir a quebra e as pontas duplas.'],
+        ['category' => 'tratamentos', 'title' => 'Reparação', 'price' => $from(110),
+         'description' => 'Tratamento intensivo para recuperar fios danificados.'],
+
+        // Pacotes
+        ['category' => 'pacotes', 'title' => 'Cronograma capilar', 'price' => $from(400),
+         'description' => 'Sequência de hidratação, nutrição e reconstrução montada para o seu cabelo.'],
+        ['category' => 'pacotes', 'title' => 'Terapia capilar', 'price' => $from(500),
+         'description' => 'Acompanhamento completo para recuperar a saúde do fio e do couro cabeludo.'],
+
+        // Alisamentos
+        ['category' => 'alisamentos', 'title' => 'Progressiva com formol', 'price' => $from(180),
+         'description' => 'Alisamento duradouro com redução de volume e frizz.'],
+        ['category' => 'alisamentos', 'title' => 'Progressiva sem formol', 'price' => $from(230),
+         'description' => 'Alisamento com ativos sem formol, para reduzir volume e frizz.'],
+        ['category' => 'alisamentos', 'title' => 'Botox com formol', 'price' => $from(150),
+         'description' => 'Reduz o volume e alinha os fios, com brilho e maciez.'],
+        ['category' => 'alisamentos', 'title' => 'Botox sem formol', 'price' => $from(180),
+         'description' => 'Reduz o volume e o frizz com ativos sem formol.'],
+        ['category' => 'alisamentos', 'title' => 'Selagem', 'price' => $from(150),
+         'description' => 'Sela a cutícula para controlar o frizz e alinhar os fios.'],
+        ['category' => 'alisamentos', 'title' => 'Alisamento térmico', 'price' => $from(250),
+         'description' => 'Alisamento com calor para fios lisos e alinhados.'],
+
+        // Corte e escova
+        ['category' => 'basicos', 'title' => 'Corte', 'price' => $from(90),
+         'description' => 'Corte pensado para o formato do rosto e para a cor do cabelo.'],
+        ['category' => 'basicos', 'title' => 'Escova', 'price' => $from(55),
+         'description' => 'Escova modelada, lisa ou com movimento.'],
     ];
 }
 
@@ -79,10 +100,28 @@ function sd_service_groups(): array {
             'categories' => ['luzes'],
         ],
         [
-            'eyebrow'    => 'Coloração e tratamentos',
-            'title'      => 'Cor, ruivos e reconstrução',
+            'eyebrow'    => 'Coloração',
+            'title'      => 'Cor, ruivos e tonalização',
             'lead'       => '',
-            'categories' => ['coloracao', 'tratamentos', 'progressiva'],
+            'categories' => ['coloracao'],
+        ],
+        [
+            'eyebrow'    => 'Tratamentos',
+            'title'      => 'Tratamentos e pacotes',
+            'lead'       => 'Tratamentos com produtos TRUSS para recuperar o fio antes e depois da química.',
+            'categories' => ['tratamentos', 'pacotes'],
+        ],
+        [
+            'eyebrow'    => 'Alisamentos',
+            'title'      => 'Progressivas e alisamentos',
+            'lead'       => '',
+            'categories' => ['alisamentos'],
+        ],
+        [
+            'eyebrow'    => 'Básicos',
+            'title'      => 'Corte e escova',
+            'lead'       => '',
+            'categories' => ['basicos'],
         ],
     ];
 }

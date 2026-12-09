@@ -212,30 +212,90 @@ function sd_results(int $limit = 4): array {
 }
 
 /* -------------------------------------------------------------------------
- * Primeira vez: cria os serviços e resultados atuais no painel (uma vez só)
+ * Tabela de preços: cria e atualiza os serviços do painel
+ *
+ * Roda uma vez por versão, na primeira visita de quem edita o site (no local e
+ * no site do ar). Para aplicar uma tabela nova: altere sd_default_services()
+ * em inc/data.php e aumente SD_SERVICES_VERSION.
  * ---------------------------------------------------------------------- */
+const SD_SERVICES_VERSION = 2;
+
+/**
+ * Atualiza título, preço, categoria e ordem; cria os que faltam.
+ * Mantém foto, "Mostrar na Home" e descrições escritas no painel.
+ * Serviços do painel que não estão na tabela ficam como estão, no fim da lista.
+ */
+function sd_sync_services(): void {
+    $posts = get_posts(['post_type' => 'sd_servico', 'post_status' => 'any', 'numberposts' => -1]);
+    $by_slug = [];
+    foreach ($posts as $post) {
+        $by_slug[sanitize_title($post->post_title)] = $post;
+    }
+
+    // Descrições antigas do tema que podem ser trocadas pelas novas
+    $old_descriptions = ['Tratamento TRUSS para devolver maciez e brilho após a química.'];
+    $synced = [];
+
+    foreach (sd_default_services() as $i => $service) {
+        $post = null;
+        foreach (array_merge([$service['title']], $service['aliases'] ?? []) as $title) {
+            $slug = sanitize_title($title);
+            if (isset($by_slug[$slug]) && !isset($synced[$by_slug[$slug]->ID])) {
+                $post = $by_slug[$slug];
+                break;
+            }
+        }
+
+        if ($post) {
+            $synced[$post->ID] = true;
+            $data = ['ID' => $post->ID, 'post_title' => $service['title'], 'menu_order' => $i + 1];
+            if ($post->post_excerpt === '' || in_array($post->post_excerpt, $old_descriptions, true)) {
+                $data['post_excerpt'] = $service['description'];
+            }
+            wp_update_post($data);
+            update_post_meta($post->ID, '_sd_price', $service['price']);
+            update_post_meta($post->ID, '_sd_category', $service['category']);
+            continue;
+        }
+
+        wp_insert_post([
+            'post_type'    => 'sd_servico',
+            'post_status'  => 'publish',
+            'post_title'   => $service['title'],
+            'post_excerpt' => $service['description'],
+            'menu_order'   => $i + 1,
+            'meta_input'   => [
+                '_sd_price'    => $service['price'],
+                '_sd_category' => $service['category'],
+                '_sd_home'     => empty($service['home']) ? '' : '1',
+            ],
+        ]);
+    }
+
+    // Os que não estão na tabela vão para o fim
+    $order = count(sd_default_services());
+    foreach ($posts as $post) {
+        if (!isset($synced[$post->ID])) {
+            wp_update_post(['ID' => $post->ID, 'menu_order' => ++$order]);
+        }
+    }
+}
+
 add_action('init', function () {
-    if (get_option('sd_content_seeded') || !current_user_can('edit_posts')) {
+    if (!current_user_can('edit_posts')) {
+        return;
+    }
+
+    if ((int) get_option('sd_services_version') < SD_SERVICES_VERSION) {
+        update_option('sd_services_version', SD_SERVICES_VERSION);
+        sd_sync_services();
+    }
+
+    // Resultados de exemplo, só na primeira vez
+    if (get_option('sd_content_seeded')) {
         return;
     }
     update_option('sd_content_seeded', 1);
-
-    if (!get_posts(['post_type' => 'sd_servico', 'post_status' => 'any', 'numberposts' => 1])) {
-        foreach (sd_default_services() as $i => $service) {
-            wp_insert_post([
-                'post_type'    => 'sd_servico',
-                'post_status'  => 'publish',
-                'post_title'   => $service['title'],
-                'post_excerpt' => $service['description'],
-                'menu_order'   => $i + 1,
-                'meta_input'   => [
-                    '_sd_price'    => $service['price'],
-                    '_sd_category' => $service['category'],
-                    '_sd_home'     => empty($service['home']) ? '' : '1',
-                ],
-            ]);
-        }
-    }
 
     if (!get_posts(['post_type' => 'sd_resultado', 'post_status' => 'any', 'numberposts' => 1])) {
         foreach (['Moreno iluminado', 'Loiro global', 'Ruivo', 'Mechas'] as $i => $title) {
